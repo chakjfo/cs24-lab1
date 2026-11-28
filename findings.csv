@@ -1,5 +1,5 @@
 finding_id,title,vuln_type,url_or_endpoint,severity,owasp,mitre_attack,payload_used,impact,remediation,screenshot
-JUICE-001,,SQL Injection,,,,,,,,JUICE-001.png
-JUICE-002,,SQL Injection,,,,,,,,JUICE-002.png
-JUICE-003,,XSS - Reflected,,,,,,,,JUICE-003.png
-JUICE-004,,XSS - Stored,,,,,,,,JUICE-004.png
+JUICE-001,Administrator login bypass,SQL Injection,POST /rest/user/login,High,A03:2021 - Injection,T1190,"' OR 1=1--","The login accepted the input and signed in as the administrator without the valid password.","Use parameterized SQL queries and avoid building SQL from user input.",JUICE-001.png
+JUICE-002,User record extraction by SQL injection,SQL Injection,GET /rest/products/search?q=,High,A03:2021 - Injection,T1190,"apple')) UNION SELECT id,email,password,4,5,6,7,8,9 FROM Users --","The search returned user records including email addresses and password hashes.","Use parameterized queries and restrict product search results to product data.",JUICE-002.png
+JUICE-003,Search input cross-site scripting,XSS - Reflected,/#/search?q=,Medium,A03:2021 - Injection,T1190,"<iframe src=""javascript:alert('xss')"">","Opening the crafted search page executed JavaScript in the browser.","Encode untrusted output and avoid inserting user input as HTML.",JUICE-003.png
+JUICE-004,,,,,,,,,,
